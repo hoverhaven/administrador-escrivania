@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escribanía Digital | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">E</div>
+        <div>
+          <h1>Escribanía</h1>
+          <p>Gestión Digital</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navegación principal">
+        <button class="nav-link active" data-section="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-link" data-section="clientes">
+          <span class="nav-icon">👥</span>
+          <span>Clientes</span>
+        </button>
+        <button class="nav-link" data-section="documentos">
+          <span class="nav-icon">📄</span>
+          <span>Documentos</span>
+        </button>
+        <button class="nav-link" data-section="firmas">
+          <span class="nav-icon">✍️</span>
+          <span>Firmas</span>
+        </button>
+        <button class="nav-link" data-section="historial">
+          <span class="nav-icon">🕒</span>
+          <span>Historial</span>
+        </button>
+        <button class="nav-link" data-section="agenda">
+          <span class="nav-icon">📅</span>
+          <span>Agenda</span>
+        </button>
+        <button class="nav-link" data-section="perfil">
+          <span class="nav-icon">🧾</span>
+          <span>Perfil</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Modo administrativo</p>
+        <button class="btn-secondary" id="btnOpenMetrics">Ver métricas</button>
+      </div>
+    </aside>
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+    <section class="dashboard-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenuToggle" aria-label="Abrir menú">☰</button>
+        <div class="search-group">
+          <input type="search" id="mainSearch" placeholder="Buscar clientes, documentos o firmas..." />
+          <button class="icon-button" id="btnSearch">🔍</button>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="notificationsToggle" title="Notificaciones">🔔<span class="badge" id="notificationCount">3</span></button>
+          <button class="icon-button" id="themeToggle" title="Cambiar modo">🌗</button>
+          <div class="profile-pill" id="profileToggle">
+            <span>Escribano</span>
+            <strong>Lucía G.</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <section class="page-panel active" id="dashboard">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Panel principal</span>
+              <h2>Bienvenido a Escribanía Digital</h2>
+              <p>Revisa el estado de tus firmas, documentos y clientes en un solo lugar.</p>
+            </div>
+            <button class="btn-primary" id="btnNewDocument">Nuevo documento</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-title">Documentos firmados</span>
+              <strong id="statSigned">0</strong>
+              <p>Progreso acumulado en el último mes.</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-title">Firmas pendientes</span>
+              <strong id="statPending">0</strong>
+              <p>Documentos que requieren acción inmediata.</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-title">Clientes activos</span>
+              <strong id="statClients">0</strong>
+              <p>Casos activos asignados a tu escribanía.</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-title">Documentos vencidos</span>
+              <strong id="statExpired">0</strong>
+              <p>Atiende los plazos antes de su vencimiento.</p>
+            </article>
+          </div>
+
+          <div class="grid-two-column">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h3>Resumen de documentos</h3>
+                <div class="panel-actions">
+                  <button class="chip" data-filter="all">Todo</button>
+                  <button class="chip" data-filter="pending">Pendiente</button>
+                  <button class="chip" data-filter="signed">Firmado</button>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table" id="documentTable">
+                  <thead>
+                    <tr>
+                      <th>Título</th>
+                      <th>Cliente</th>
+                      <th>Estado</th>
+                      <th>Fecha</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel-card activity-card">
+              <div class="panel-header">
+                <h3>Actividad reciente</h3>
+                <button class="link-button" id="btnViewHistory">Ver historial</button>
+              </div>
+              <ul class="activity-list" id="activityList"></ul>
+            </article>
+          </div>
+
+          <div class="grid-three-column">
+            <article class="mini-card">
+              <h4>Próximas firmas</h4>
+              <ul class="agenda-list" id="agendaList"></ul>
+            </article>
+            <article class="mini-card">
+              <h4>Documentos recientes</h4>
+              <ul class="info-list" id="recentDocs"></ul>
+            </article>
+            <article class="mini-card summary-card">
+              <h4>Alertas rápidas</h4>
+              <p id="quickAlert">Revisa los documentos rechazados antes del cierre del día.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-panel" id="clientes">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Gestión de clientes</span>
+              <h2>Directorio de clientes</h2>
+              <p>Controla clientes, casos y datos de contacto.</p>
+            </div>
+            <button class="btn-primary" id="btnNewClient">Agregar cliente</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table" id="clientsTable">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Documento</th>
+                  <th>Correo</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel" id="documentos">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Módulo de documentos</span>
+              <h2>Documentos legales</h2>
+              <p>Crea, filtra y administra expedientes con firmeza digital.</p>
+            </div>
+            <button class="btn-primary" id="btnAddDocumentMobile">Subir documento</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>Estado:</label>
+              <select id="statusFilter">
+                <option value="all">Todos</option>
+                <option value="pending">Pendiente</option>
+                <option value="signed">Firmado</option>
+                <option value="rejected">Rechazado</option>
+                <option value="expired">Vencido</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Ordenar por:</label>
+              <select id="sortFilter">
+                <option value="dateDesc">Fecha (desc)</option>
+                <option value="dateAsc">Fecha (asc)</option>
+                <option value="nameAsc">Título A-Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table" id="fullDocsTable">
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Cliente</th>
+                  <th>Tipo</th>
+                  <th>Estado</th>
+                  <th>Subido</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel" id="firmas">
+          <div class="page-header split">
+            <div>
+              <span class="eyebrow">Gestión de firmas</span>
+              <h2>Firma digital</h2>
+              <p>Supervisa firmas, genera firmas digitales y guarda comprobantes.</p>
+            </div>
+            <button class="btn-primary" id="btnAddSignature">Agregar firma</button>
+          </div>
+
+          <div class="signature-grid" id="signatureGrid"></div>
+        </section>
+
+        <section class="page-panel" id="historial">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Historial</span>
+              <h2>Registro de transacciones</h2>
+              <p>Consulta cada acción de firma y documento.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>Acción</th>
+                  <th>Documento</th>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel" id="agenda">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Agenda</span>
+              <h2>Calendario de firmas</h2>
+              <p>Planifica próximos eventos y citas jurídicas.</p>
+            </div>
+          </div>
+          <div class="agenda-board" id="agendaBoard"></div>
+        </section>
+
+        <section class="page-panel" id="perfil">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Perfil de usuario</span>
+              <h2>Escribano Lucía Gómez</h2>
+              <p>Configura tus datos, contraseña y notificaciones.</p>
+            </div>
+          </div>
+          <div class="profile-grid">
+            <article class="profile-card">
+              <h3>Información</h3>
+              <dl>
+                <dt>Correo</dt>
+                <dd>lucia.gomez@escribania.com</dd>
+                <dt>Rol</dt>
+                <dd>Escribana Principal</dd>
+                <dt>Teléfono</dt>
+                <dd>+54 9 11 2345 6789</dd>
+              </dl>
+            </article>
+            <article class="profile-card">
+              <h3>Ajustes</h3>
+              <div class="profile-actions">
+                <button class="btn-secondary" id="btnResetData">Restaurar demo</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" id="modalDialog">
+      <header class="modal-header">
+        <h3 id="modalTitle">Formulario</h3>
+        <button class="close-button" id="modalClose">✕</button>
+      </header>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
